@@ -1,4 +1,5 @@
 
+import json
 import sys
 import time
 import os
@@ -47,7 +48,7 @@ class Player:
         print("""
 ================
     Explore
-================   
+================
 """)
         print("Exploring", end=" ", flush=True)
         for i in range(3):
@@ -74,7 +75,7 @@ class Player:
         os.system("cls")
         print("""
 =================
-   Consumables 
+   Consumables
 =================
 """)
         print(f"""
@@ -217,9 +218,9 @@ class Player:
     def win(self):
         if self.day >= 30:
             print("""
-============================================================        
+============================================================
  🎊 CONGRATULATIONS! YOU SURVIVED 30 DAYS ON THE ISLAND!🎊
-============================================================ 
+============================================================
 """)
             print("[1] Restart(Game)")
             print("[2] Exit(Game)")
@@ -247,20 +248,20 @@ class Player:
                                                                 |                             +25 hunger
 ===============                                                 |                             +10 thirst
    Mechanics                                                    |                             +5 energy
-===============                                                 | 
+===============                                                 |
 1. You spawn with random stats between 85-100                   |                    mango = +25 health
                                                                 |                            +30 hunger
 2. Explore:  health = health - (5-10)                           |                            +25 thirst
              hunger = hunger - (10-20)                          |                            +25 energy
-             thirst = thirst - (10-20)                          |  
-             energy = energy - (10-20)                          |          4.Sleep: +5 health  
+             thirst = thirst - (10-20)                          |
+             energy = energy - (10-20)                          |          4.Sleep: +5 health
                                                                 |                   -10 hunger
            - chance of dropping: Coconut-50%                    |                   -10 thirst
                                  Banana-50%                     |                   +70 energy
-                                 Mango-20%                      |                    
+                                 Mango-20%                      |
                                                                 |                   25% chance of being attacked during sleep: -(1-9) health
            - one day passes                                     |                                                              -(5-10) energy
-                                                                                     - one day passes        
+                                                                                     - one day passes
 """)
 
         print("[1] Go back")
@@ -286,3 +287,52 @@ Version 1.0.0
             return
         else:
             return
+
+    def save(self):
+        os.system("cls")
+        print("""
+=====================
+    Save/Load file
+=====================
+""")
+        print("[1] Save")
+        print("[2] Load")
+        print("[3] Go back")
+
+        self.save_choice = input("Chose an option: ").strip()
+        if self.save_choice == "1":
+            data = {
+                "health": self.health,
+                "hunger": self.hunger,
+                "thirst": self.thirst,
+                "energy": self.energy,
+                "coconut": self.inventory.coconut,
+                "banana": self.inventory.banana,
+                "mango": self.inventory.mango,
+                "day": self.day
+            }
+            with open("survival_game.json", "w") as file:
+                json.dump(data, file, indent=4)
+            print("Save successful!")
+        elif self.save_choice == "2":
+            if os.path.isfile("survival_game.json"):
+                with open("survival_game.json", "r") as file:
+                    data = json.load(file)
+                self.health = data["health"]
+                self.hunger = data["hunger"]
+                self.thirst = data["thirst"]
+                self.energy = data["energy"]
+                self.inventory.coconut = data["coconut"]
+                self.inventory.banana = data["banana"]
+                self.inventory.mango = data["mango"]
+                self.day = data["day"]
+                print("Load successful!")
+            else:
+                print()
+                print("Save file doesn't exist!")
+                print("Load unsuccessful!")
+                print()
+                print("Going back", end=" ", flush=True)
+                for i in range(3):
+                    time.sleep(1)
+                    print(".", end=" ", flush=True)

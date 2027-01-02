@@ -1,3 +1,4 @@
+import json
 import os
 from inventory import Inventory
 from player import Player
@@ -65,6 +66,7 @@ class MainMenu:
 [3] Sleep
 [4] Rules/Mechanics
 [5] Credits
+[6] Save/Load file(json)
 [0] Exit
 """)
 
@@ -75,35 +77,34 @@ class MainMenu:
             self.info()
             self.menu()
             self.menu_choice()
-
-        if self.choice == "2":
+        elif self.choice == "2":
             self.player.eat()
             self.info()
             self.menu()
             self.menu_choice()
-
-        if self.choice == "3":
+        elif self.choice == "3":
             self.player.sleep()
             self.info()
             self.menu()
             self.menu_choice()
-
-        if self.choice == "4":
+        elif self.choice == "4":
             self.player.rules()
             self.info()
             self.menu()
             self.menu_choice()
-
-        if self.choice == "5":
+        elif self.choice == "5":
             self.player.credits()
             self.info()
             self.menu()
             self.menu_choice()
-
-        if self.choice == "0":
+        elif self.choice == "6":
+            self.player.save()
+            self.info()
+            self.menu()
+            self.menu_choice()
+        elif self.choice == "0":
             exit()
-
-        if self.choice != "0" or self.choice != "1" or self.choice != "2" or self.choice != "3" or self.choice != "4":
+        else:
             self.info()
             self.menu()
             self.menu_choice()
