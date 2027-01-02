@@ -276,7 +276,7 @@ class Player:
         print("""
 Game/Program made with Python 3
 Programmed by Darius (DariusDev101)
-Version 1.0.0
+Version 1.1.0
 
 🎊 Thanks for playing! 🎊
 
